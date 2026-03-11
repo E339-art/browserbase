@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "browserbase"
+version = "0.1.0"
+description = "The Python browser automation library that doesn't get in your way"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "E339-art" }]
+keywords = [
+  "browser",
+  "automation",
+  "scraping",
+  "playwright",
+  "selenium",
+  "headless",
+  "web",
+  "crawling",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+dependencies = [
+  "playwright>=1.40.0",
+  "httpx>=0.25.0",
+  "pydantic>=2.0.0",
+  "typing-extensions>=4.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0",
+  "pytest-asyncio>=0.23.0",
+  "pytest-cov>=4.1.0",
+  "black>=23.0.0",
+  "ruff>=0.1.0",
+  "mypy>=1.5.0",
+]
+docs = [
+  "mkdocs>=1.5.0",
+  "mkdocs-material>=9.0.0",
+  "mkdocstrings[python]>=0.24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/E339-art/browserbase"
+Documentation = "https://github.com/E339-art/browserbase#readme"
+"Bug Tracker" = "https://github.com/E339-art/browserbase/issues"
+Changelog = "https://github.com/E339-art/browserbase/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "browserbase/__init__.py"
+
+[tool.black]
+line-length = 88
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "UP", "B", "SIM", "I"]
+ignore = ["E501"]
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "--cov=browserbase --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["browserbase"]
+omit = ["tests/*"]
